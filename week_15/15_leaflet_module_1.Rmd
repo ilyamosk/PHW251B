@@ -46,6 +46,17 @@ library(here) # Rooting to project library
 library(viridis) # Accessible color palette library
 ```
 
+## [UPDATED] CARTO API Key
+
+Define CARTO API key (This is updated from previous semester)
+
+You may request your own key here https://carto.com/basemaps/apikey/
+
+```{r}
+# Define CARTO API key 
+carto_key <- "cb1_5k2x_1_8967a466d727946846582ea1"
+```
+
 ***************************************************
 
 \newpage
@@ -149,17 +160,36 @@ Here are a few preset themes using **addProviderTiles()** that you can use to de
 # Default basic theme
 map %>% addTiles()
 
-# Use a theme from the Leaflet Providers plug-in - CartoDB Positron
-map %>% addProviderTiles(providers$CartoDB.Positron)
+# [DEPRECATED]
+# map %>% addProviderTiles(providers$CartoDB.Voyager)
 
-# Use the "Stamen.Toner" theme for the map
-map %>% addProviderTiles("Stamen.Toner")
+# [UPDATED]
+map %>%
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/rastertiles/voyager/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ),
+    attribution = "© OpenStreetMap contributors © CARTO"
+  )
+
+# Use a theme from the Leaflet Providers plug-in - CartoDB Positron
+# [DEPRECATED]
+# map %>% addProviderTiles(providers$CartoDB.Positron)
+
+# [UPDATED]
+map %>%
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/light_all/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ),
+    attribution = "© OpenStreetMap contributors © CARTO"
+  )
 
 # Use the "Esri.NatGeoWorldMap" theme for the map
 map %>% addProviderTiles("Esri.NatGeoWorldMap")
 
-# Explore more built-in Provider themes in R - in this case, CartoDB Voyager
-map %>% addProviderTiles(providers$CartoDB.Voyager)
 ```
 
 ## 3.3: Markers
@@ -168,7 +198,14 @@ map %>% addProviderTiles(providers$CartoDB.Voyager)
 
 ```{r}
 map %>%
-  addProviderTiles(providers$CartoDB.Positron) %>%
+  # [UPDATED]
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/light_all/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ),
+    attribution = "© OpenStreetMap contributors © CARTO"
+  ) %>%
 # -------------------------------------------------------------------------  
   # Add circle markers for hospital data
   addCircleMarkers(
@@ -189,7 +226,14 @@ map %>%
 
 ```{r}
 map %>%
-  addProviderTiles(providers$CartoDB.Positron) %>%
+  # [UPDATED]
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/light_all/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ),
+    attribution = "© OpenStreetMap contributors © CARTO"
+  ) %>%
   addCircleMarkers(
     data = spdf_hospitals,
     color = 'white',    
@@ -215,7 +259,14 @@ map %>%
 
 ```{r}
 map %>%
-  addProviderTiles(providers$CartoDB.Positron) %>%
+  # [UPDATED]
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/light_all/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ),
+    attribution = "© OpenStreetMap contributors © CARTO"
+  ) %>%
   addCircleMarkers(
     data = spdf_hospitals,
     color = 'white',    
@@ -238,7 +289,14 @@ map %>%
 
 ```{r}
 map %>%
-  addProviderTiles(providers$CartoDB.Positron) %>%
+  # [UPDATED]
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/light_all/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ),
+    attribution = "© OpenStreetMap contributors © CARTO"
+  ) %>%
   addCircleMarkers(
     data = spdf_hospitals,
     color = 'white',    
@@ -256,7 +314,14 @@ map %>%
 
 ```{r}
 map %>%
-  addProviderTiles(providers$CartoDB.Positron) %>%
+  # [UPDATED]
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/light_all/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ),
+    attribution = "© OpenStreetMap contributors © CARTO"
+  ) %>%
   addCircleMarkers(
     data = spdf_hospitals,
     color = 'white',    
@@ -297,7 +362,14 @@ color_palette <- colorNumeric(
   domain = spdf_hospitals$beds)  # Specify the data column for color mapping
 # --------------------------------------------------------------------------  
 map %>%
- addProviderTiles(providers$CartoDB.Positron) %>%
+  # [UPDATED]
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/light_all/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ),
+    attribution = "© OpenStreetMap contributors © CARTO"
+  ) %>%
   addCircleMarkers(
     data = spdf_hospitals,
 # --------------------------------------------------------------------------    
@@ -335,7 +407,13 @@ color_palette <- colorFactor(
 )
 
 map %>%
- addProviderTiles(providers$CartoDB.Positron) %>%
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/light_all/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ),
+    attribution = "© OpenStreetMap contributors © CARTO"
+  ) %>%
  addCircleMarkers(
    data = spdf_hospitals,
 # --------------------------------------------------------------------------  

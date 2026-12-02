@@ -195,7 +195,7 @@ result_list
 library(tidyverse)
 library(leaflet)
 library(sp)
-library(rgdal)
+# library(rgdal)
 ```
 
 ```{r}
@@ -206,18 +206,20 @@ hospitals_ca <- read_csv(here(week, "data", "Hospitals.csv")) %>%
 
 ```{r}
 # Define a vector of hospital names and corresponding data frame names
-vector_groups <- c("UCLA", "UCSF", "CEDARS", "KAISER", "UC SAN DIEGO", "STANFORD")
+vector_groups <- c("UCLA", "UCSF", "CEDARS", "KAISER", "UC SAN DIEGO")
 
 # Define the vector of data frames names
-vector_df_names <- c("df_ucla", "df_ucsf", "df_cedars", "df_kaiser", "df_ucsd", "df_stanford")
+vector_df_names <- c("df_ucla", "df_ucsf", "df_cedars", "df_kaiser", "df_ucsd")
 
 # Define the vector of SpatialPointsDataFrame names
-vector_spdf_names <- c("spdf_ucla", "spdf_ucsf", "spdf_cedars", "spdf_kaiser", "spdf_ucsd", "spdf_stanford")
+vector_spdf_names <- c("spdf_ucla", "spdf_ucsf", "spdf_cedars", "spdf_kaiser", "spdf_ucsd")
 ```
 
 \newpage
 
 ## Function 1
+
+[UPDATED] - 6th iteration removed to reduce computational resources therefore we are iterating through UCLA to UCSD for 5 iterations
 
 ```{r}
 knitr::include_graphics(here(week, "images", "automation_function_1.png"))
@@ -251,6 +253,8 @@ createDF(groups = vector_groups, df_names = vector_df_names)
 \newpage
 
 ## Function 2
+
+[UPDATED] - 6th iteration removed to reduce computational resources therefore we are iterating through UCLA to UCSD for 5 iterations
 
 ```{r}
 knitr::include_graphics(here(week, "images", "automation_function_2.png"))
@@ -303,8 +307,14 @@ list_of_spdfs <- createSPDF(list_of_dfs, vector_spdf_names)
 # Create a Leaflet map object
 map <- leaflet() %>%
   
-  # Set the base map tiles to CartoDB Positron (a light-colored map)
-  addProviderTiles(providers$CartoDB.Positron)
+  # [UPDATED] Set the base map tiles to CartoDB Positron (a light-colored map)
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/rastertiles/voyager/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ),
+    attribution = "© OpenStreetMap contributors © CARTO"
+  )
 
 map
 ```

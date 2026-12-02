@@ -23,6 +23,17 @@ library(here)
 library(janitor)
 ```
 
+## [UPDATED] CARTO API Key
+
+Define CARTO API key (This is updated from previous semester)
+
+You may request your own key here https://carto.com/basemaps/apikey/
+
+```{r}
+# Define CARTO API key 
+carto_key <- "cb1_5k2x_1_8967a466d727946846582ea1"
+```
+
 For this activity we will be **Mapping Prominent Hospital Systems in California using Leaflet**.
 
 As done in **Leaflet Module 1**, we will read in the data set. Since we are only mapping the prominent hospital systems in California, we can filter the data set during our read in step for only hospitals that are located within California. 
@@ -53,10 +64,6 @@ df_cedars <- df_hospitals %>%
 # UCSD hospitals df
 df_ucsd <- df_hospitals %>%
   filter(str_detect(name, 'UC SAN DIEGO'))
-
-# Stanford hospitals df
-df_stanford <- df_hospitals %>%
-  filter(str_detect(name, 'STANFORD'))
 
 # Kaiser Permanente hospitals df
 df_kaiser <- df_hospitals %>%
@@ -96,12 +103,6 @@ spdf_ucsd <- SpatialPointsDataFrame(
   data = df_ucsd[,c('name','address','beds','telephone')],
   proj4string = CRS(SRS_string = "EPSG:4326")) # NOTE: updated from the video
 
-# Create SpatialPointsDataFrame for Stanford hospitals
-spdf_stanford <- SpatialPointsDataFrame(
-  coords = df_stanford[,c('longitude','latitude')],
-  data = df_stanford[,c('name','address','beds','telephone')],
-  proj4string = CRS(SRS_string = "EPSG:4326")) # NOTE: updated from the video
-
 # Create SpatialPointsDataFrame for Kaiser Permanente hospitals
 spdf_kaiser <- SpatialPointsDataFrame(
   coords = df_kaiser[,c('longitude','latitude')],
@@ -117,8 +118,12 @@ spdf_kaiser <- SpatialPointsDataFrame(
 # Create a Leaflet map object
 map <- leaflet() %>%
   
-  # Set the base map tiles to CartoDB Positron (a light-colored map)
-  addProviderTiles(providers$CartoDB.Positron) %>%
+  # [UPDATED]
+  addTiles(
+    urlTemplate = paste0(
+      "https://basemaps.cartocdn.com/light_all/",
+      "{z}/{x}/{y}.png?key=", carto_key
+    ), attribution = "© OpenStreetMap contributors © CARTO") %>%
   
   # UCLA Layer
   addCircleMarkers(
@@ -188,23 +193,6 @@ map <- leaflet() %>%
     group = "UCSD"
   ) %>%
   
-  # Stanford Layer
-  addCircleMarkers(
-    data = spdf_stanford, # Specify Stanford SPDF
-    color = 'white',    
-    weight = 1,         
-    fillColor = 'blue', 
-    fillOpacity = 0.7,  
-    radius = 2.5,
-    popup = paste(
-      'Corporation name:', spdf_stanford$name, '<br>', # Specify "name" column in Stanford SPDF
-      'address:', spdf_stanford$address, '<br>',       # Specify "address" column in Stanford SPDF
-      'beds:', spdf_stanford$beds, '<br>',             # Specify "beds" column in Stanford SPDF 
-      'Phone:', spdf_stanford$telephone, '<br>'        # Specify "telephone" column in Stanford SPDF
-    ), 
-    group = "Stanford"
-  ) %>%
-  
   # Add a legend to the map
   addLegend(
     position = 'topright',  
@@ -243,7 +231,7 @@ map %>%
 # Add a layer control
   addLayersControl(
     overlayGroups = c("UCLA", "UCSF", "Cedars Sinai", 
-                       "UCSD", "Stanford", "Kaiser Permanente"),   
+                       "UCSD", "Kaiser Permanente"),   
     options = layersControlOptions(collapsed = TRUE) # Collapsing the Layer control
   )
 ```
@@ -255,7 +243,7 @@ map %>%
 # Add a layer control
   addLayersControl(
     overlayGroups = c("UCLA", "UCSF", "Cedars Sinai", 
-                      "UCSD", "Stanford", "Kaiser Permanente"),   
+                      "UCSD", "Kaiser Permanente"),   
     options = layersControlOptions(collapsed = FALSE) # Expanded by default
   )
 ```
