@@ -1,0 +1,1046 @@
+---
+title: "Assignment 4 Template"
+subtitle: "Insert Dashboard Subtitle"
+output:
+  flexdashboard::flex_dashboard:
+    orientation: columns
+    vertical_layout: scroll
+params:
+  week: "week_11"
+---
+
+<!--
+============================================================
+PHW251B - DATA VISUALIZATION FOR PUBLIC HEALTH
+ASSIGNMENT 4 - INTERACTIVE DASHBOARDS
+============================================================
+
+As we have discussed throughout the semester, data
+visualization is about communicating a clear message
+to your audience.
+
+In this assignment, you will pull together the concepts
+from the course to create a dynamic, interactive dashboard
+on a topic of your choice.
+
+This assignment is worth 14 points and requires some
+independent decision-making.
+
+Please refer to the Assignment 4 instructions and grading
+rubric on bCourses as you complete this template.
+
+Instructions enclosed within HTML comments will not appear
+in your rendered dashboard.
+
+
+============================================================
+ASSIGNMENT REQUIREMENTS
+============================================================
+
+DATA
+
+You are welcome to use:
+
+- A built-in R dataset (e.g., mtcars).
+- A dataset from an R package (e.g., palmerpenguins, gapminder).
+- A dataset provided throughout the semester.
+- The top5_cities.rds dataset from Exercise 4, provided
+  in the Week 11 data folder.
+- A dataset of your own, provided that the work you complete
+  for this assignment is not a repurposing of work you have
+  already done.
+
+If you publish your dashboard to RPubs, it will be publicly
+available. Make sure that you have permission to publicly
+share your data.
+
+Remember that interactive visualizations may contain
+underlying data within the HTML document, even if those
+data are not immediately visible in the dashboard.
+
+
+VISUALIZATIONS
+
+Create at least TWO visualizations using any of the
+graphical types that we have covered throughout the semester:
+
+- Bar charts
+- Methods for plotting continuous data (histograms,
+  box plots, etc.)
+- Scatterplots, line graphs, and bubble charts
+- Heat maps and GIS (optional)
+
+At least ONE of your visualizations must be interactive.
+
+You are welcome to include additional visualizations if
+they contribute meaningfully to your overall data story.
+
+Your visualizations should be appropriate for your data
+type, data structure, and research question.
+
+Remember to consider accessibility, ethics, color palettes,
+axis labels, units, legends, and other aesthetic choices.
+
+
+NARRATIVE TEXT
+
+Your dashboard should include the following textual elements:
+
+Title:
+Update the title in the YAML header to reflect the topic
+of your dashboard.
+
+Subtitle:
+Update the subtitle in the YAML header.
+
+Data Source:
+Identify the name and source of your dataset.
+
+Background:
+Provide a brief description of your data, study population
+(if applicable), time frame, and research question.
+
+Explain why this information should be important to your
+intended audience and what they can do with the information
+you are providing.
+
+Results:
+Clearly and concisely describe your findings and overall
+take-home message.
+
+Consider how your visualizations complement one another
+and contribute to a cohesive data story.
+
+Be mindful of the limitations of your data and avoid
+making claims that are not supported by your data
+or study design.
+
+
+============================================================
+ASSIGNMENT 4 GRADING RUBRIC (14 POINTS TOTAL)
+============================================================
+
+Graph #1 (3 points)
+
+- Appropriate for the data type and structure? (1 point)
+- Accessibility and ethics (1 point)
+- Aesthetic choices and text elements (1 point)
+
+
+Graph #2 (3 points)
+
+- Appropriate for the data type and structure? (1 point)
+- Accessibility and ethics (1 point)
+- Aesthetic choices and text elements (1 point)
+
+
+Interactivity (1 point)
+
+- Interactivity included in at least one graph? (1 point)
+
+
+Textual elements (5 points)
+
+- Title (1/3 point)
+- Subtitle (1/3 point)
+- Data source (1/3 point)
+- Background (2 points)
+- Results (2 points)
+
+
+Overall cohesiveness of data story (2 points)
+
+
+============================================================
+DASHBOARD LAYOUT AND FORMATTING
+============================================================
+
+Note the arguments in the YAML header at the top of this
+R Markdown document.
+
+orientation: columns
+Organizes the dashboard into columns.
+
+vertical_layout: scroll
+Allows dashboard components to retain their natural height
+and enables vertical scrolling when necessary.
+
+vertical_layout: fill
+Attempts to fit all dashboard components within the
+available browser window.
+
+
+DASHBOARD STRUCTURE
+
+The Markdown headings determine the dashboard structure:
+
+# Creates a new dashboard page (tab).
+
+## Creates a column or row, depending on the orientation
+specified in the YAML header.
+
+### Creates a subsection within a column or row.
+
+The column headings followed by dashed lines in this
+template are equivalent to level-two Markdown headings.
+
+The data-width arguments specify the relative widths
+of the dashboard columns.
+
+For example:
+
+Column 1 {data-width=550}
+Column 2 {data-width=450}
+
+These values allocate approximately 55% and 45% of the
+available column width, respectively.
+
+Your dashboard only needs to contain one tab, but you are
+welcome to add additional tabs.
+
+To create an additional dashboard tab, use a level-one
+Markdown heading.
+
+For example:
+
+# Data Explorer
+
+You can then add additional columns and visualization
+panels within that tab.
+
+You are welcome to modify the dashboard layout to best
+communicate your data story.
+
+
+FIGURE DIMENSIONS
+
+You can adjust the following arguments within your
+R Markdown code chunks:
+
+fig.width:
+Controls the width of the generated figure in inches.
+
+fig.height:
+Controls the height of the generated figure in inches.
+
+out.width:
+Controls the displayed width of the figure relative
+to its container.
+
+For example:
+
+fig.width=7, fig.height=4, out.width="100%"
+
+You are encouraged to experiment with these arguments
+to determine what works best for your dashboard.
+
+
+============================================================
+CREATING INTERACTIVE VISUALIZATIONS AND TOOLTIPS
+============================================================
+
+One way to create an interactive visualization is to
+first create a visualization using ggplot2, save it as
+an object, and then convert it into an interactive
+visualization using ggplotly().
+
+A tooltip displays additional information when a viewer
+hovers over an element within an interactive visualization.
+
+There are several ways to control the information
+displayed in your tooltips.
+
+
+APPROACH 1 - DEFAULT TOOLTIPS
+
+The simplest approach is to convert your ggplot2
+visualization into an interactive visualization without
+specifying any additional tooltip arguments.
+
+ggplotly(plot1)
+
+By default, ggplotly() determines which information
+to display based on the aesthetics mapped within
+your visualization.
+
+
+APPROACH 2 - CUSTOMIZED TOOLTIPS USING text AND paste0()
+
+We can create customized tooltips by specifying the
+text argument within aes().
+
+General syntax:
+
+aes(
+  x = variable_x,
+  y = variable_y,
+  text = paste0(
+    "Variable X: ", variable_x,
+    "<br>Variable Y: ", variable_y
+  )
+)
+
+paste0() concatenates multiple pieces of information
+into a single character string.
+
+"<br>" inserts an HTML line break within the tooltip.
+
+After creating your customized tooltip, use:
+
+ggplotly(plot1, tooltip = "text")
+
+The tooltip = "text" argument tells ggplotly() to display
+the customized text that you created.
+
+You can include additional variables in your tooltip
+even if they are not directly represented on the
+x-axis or y-axis.
+
+You can also include units, descriptive labels, and
+other information that may be useful to your viewers.
+
+If your visualization contains multiple geoms, you can
+specify the text argument within the aes() of an
+individual geom rather than within the initial ggplot().
+
+For example, if you are displaying individual observations
+alongside a box plot, you could specify the customized
+tooltip within geom_jitter().
+
+This approach is particularly useful for visualizations
+that display individual observations, such as scatterplots
+or jittered points.
+
+
+APPROACH 3 - USING EXISTING AESTHETICS AS TOOLTIPS
+
+Rather than creating customized text within aes(), we can
+specify existing visualization aesthetics directly within
+the tooltip argument in ggplotly().
+
+For example:
+
+ggplotly(plot2, tooltip = c("x", "y", "fill"))
+
+In this example:
+
+"x" displays information associated with the x-axis.
+"y" displays information associated with the y-axis.
+"fill" displays information associated with the fill grouping.
+
+Depending on your visualization, you can also specify
+other aesthetics, such as colour, shape, or size.
+
+For example:
+
+ggplotly(plot2, tooltip = c("x", "y", "colour"))
+
+This approach is particularly useful for visualizations
+that summarize or aggregate observations, such as
+histograms and bar charts.
+
+For example, a histogram displays the number of
+observations within each bin rather than displaying
+individual observations.
+
+Therefore, a tooltip containing information about an
+individual observation may not accurately represent
+the information displayed within each bar.
+
+
+GENERAL TOOLTIP CONSIDERATIONS
+
+- Choose the tooltip approach that is most appropriate
+  for your visualization and intended audience.
+
+- Include meaningful labels and units.
+
+- Avoid including unnecessary information.
+
+- Verify that the information displayed in your
+  tooltip accurately represents your visualization.
+
+- Do not include confidential or personally identifiable
+  information that you do not have permission to share.
+
+- Make sure that essential findings are also communicated
+  through your visualization or narrative text, rather
+  than relying exclusively on hover interactions.
+
+- Return only one visualization output per visualization
+  panel. For example, return either plot1 or ggplotly(plot1),
+  rather than both.
+
+
+============================================================
+ADDITIONAL TROUBLESHOOTING
+============================================================
+
+1. PACKAGE VERSIONS AND COMPATIBILITY
+
+Different versions of R packages are not always compatible.
+
+If you encounter the following error when using ggplotly():
+
+Error in match.fun(FUN):
+  'ggfun("scales_transform_df")' is not a function,
+  character or symbol
+
+This may indicate a compatibility issue between ggplot2
+and plotly.
+
+The following package versions are recommended for
+this assignment:
+
+ggplot2: 3.5.1
+plotly: 4.10.4
+
+Steps 1 and 2 of this template will check your installed
+package versions and install the correct versions only
+when necessary.
+
+Steps 3 and 4 will load the required libraries and verify
+that the correct namespace versions are loaded.
+
+Remember that:
+
+packageVersion()
+Checks the installed version of a package.
+
+getNamespaceVersion()
+Checks the version of a package currently loaded into
+your R session.
+
+Installing a different version of a package does not
+automatically replace the version that is already loaded
+into your R session.
+
+If the loaded namespace versions do not match the required
+versions, restart your R session:
+
+Session > Restart R
+
+After restarting your R session, rerun Steps 1 through 4.
+
+Once both ggplot2 and plotly are loaded at the correct
+versions, proceed to Step 5.
+
+If you continue to encounter package compatibility issues,
+you can also inspect your R library paths using:
+
+.libPaths()
+find.package("ggplot2")
+find.package("plotly")
+
+
+2. DASHBOARD LAYOUT AND STATIC VISUALIZATIONS
+
+Static ggplot2 visualizations are rendered as images,
+whereas interactive visualizations generated using
+ggplotly() are rendered as HTML widgets that can
+dynamically resize within their dashboard containers.
+
+If static visualizations overlap with descriptive text
+or become clipped when resizing your browser window,
+consider using vertical_layout: scroll in the YAML header.
+
+You can also adjust fig.width, fig.height, and out.width
+within your R Markdown code chunks.
+
+You do not need to convert a static visualization into
+an interactive visualization solely to resolve a
+dashboard formatting issue.
+
+Ultimately, the decision to make a visualization static
+or interactive should be driven by the purpose of the
+visualization and the intended user experience.
+
+
+3. WARNINGS AND MESSAGES
+
+Step 5 sets global R Markdown code chunk options to
+prevent R code, warnings, and package messages from
+appearing in your published dashboard.
+
+When troubleshooting your code, you may want to
+temporarily set warning = TRUE and message = TRUE.
+
+Remember that suppressing warnings does not resolve
+the underlying issues that caused them.
+
+
+============================================================
+FINAL CHECKLIST
+============================================================
+
+Before submitting your assignment, make sure that:
+
+[ ] You have included a meaningful title and subtitle.
+
+[ ] You have identified your data source.
+
+[ ] You have provided sufficient background information,
+    including a description of your data, study population
+    (if applicable), time frame, research question, and
+    relevance to your intended audience.
+
+[ ] You have created at least two visualizations.
+
+[ ] At least one of your visualizations is interactive.
+
+[ ] Your visualizations are appropriate for your data
+    type and data structure.
+
+[ ] You have considered accessibility, ethics,
+    and aesthetic choices.
+
+[ ] Your interactive visualizations and tooltips display
+    meaningful and accurate information.
+
+[ ] You have clearly and concisely described your results
+    and overall take-home message.
+
+[ ] Your dashboard communicates a cohesive data story.
+
+[ ] You have removed unnecessary instructional text,
+    placeholder text, and unused visualization panels
+    from your rendered dashboard.
+
+[ ] You have permission to publicly share the data
+    included in your dashboard if publishing to RPubs,
+    including any underlying data embedded within
+    interactive visualizations.
+
+[ ] You have followed one of the submission options
+    outlined below.
+
+
+============================================================
+SUBMISSION INSTRUCTIONS
+============================================================
+
+Please follow the submission options below in order of
+preference.
+
+
+OPTION 1 - WEBSITE URL SUBMISSION (PREFERRED)
+
+If you are able to successfully render your dashboard,
+please complete the following steps:
+
+1. Click Knit > Knit to flex_dashboard.
+
+2. Review your rendered HTML dashboard and make sure
+   that all visualizations and narrative text display
+   as intended.
+
+3. Resize your browser window to make sure that your
+   visualizations and descriptive text do not overlap.
+
+4. Test your interactive visualizations and tooltips.
+
+5. Click Publish in the upper-right corner of the
+   RStudio window.
+
+6. Click Allow if R prompts you to install any libraries
+   required for publishing.
+
+7. Select RPubs as your publishing platform.
+
+8. Create an RPubs account if you do not already have one.
+
+9. Publish your dashboard and verify that the resulting
+   URL is publicly accessible.
+
+10. Navigate to the Assignment 4 submission page on
+    bCourses.
+
+11. Select "Website URL" as your submission type and
+    paste the URL of your published RPubs dashboard
+    into the submission field.
+
+12. Submit your assignment.
+
+You do not need to submit your R Markdown (.Rmd) file
+if you successfully publish your dashboard to RPubs.
+
+REMINDER:
+All documents published using RPubs are publicly available.
+
+
+OPTION 2 - TEXT ENTRY SUBMISSION (ALTERNATIVE)
+
+If you encounter issues rendering or publishing your
+dashboard for any reason, you may submit your R Markdown
+document directly through bCourses.
+
+Please complete the following steps:
+
+1. Open your completed R Markdown (.Rmd) file in RStudio.
+
+2. Select and copy the ENTIRE contents of your R Markdown
+   document from TOP to BOTTOM.
+
+   Your submission must include:
+   - The complete YAML header
+   - All narrative text and Markdown headings
+   - All R code chunks
+   - All data import and preparation code
+   - All visualization code
+   - All code related to interactivity
+
+   Please do not copy only your R code or individual
+   code chunks. We need your entire R Markdown document
+   to evaluate all components of your assignment.
+
+3. Navigate to the Assignment 4 submission page on
+   bCourses.
+
+4. Select "Text Entry" as your submission type.
+
+5. Paste the ENTIRE contents of your R Markdown document
+   directly into the text entry field.
+
+6. Verify that your complete R Markdown document has been
+   pasted, including the YAML header at the top and all
+   remaining text and code through the end of the document.
+
+7. Submit your assignment.
+
+If you submit using this option, your assignment will be
+graded directly based on the contents of your R Markdown
+document and code using the same Assignment 4 grading rubric.
+
+There will be NO POINT DEDUCTIONS for submitting your
+assignment using the Text Entry option rather than
+publishing your dashboard to RPubs.
+
+While publishing your dashboard to RPubs is the preferred
+submission method, we do not want technical issues related
+to rendering, package compatibility, DataHub, or publishing
+to negatively impact your grade.
+
+You only need to submit your assignment using ONE of
+the two submission options described above.
+
+
+============================================================
+ADDITIONAL RESOURCES
+============================================================
+
+Please refer to the Week 11 lecture, lab module, readings,
+and Assignment 4 instructions on bCourses.
+
+Chapter 42 of The Epidemiologist R Handbook:
+
+https://epirhandbook.com/en/dashboards-with-r-markdown.html
+
+Flexdashboard documentation:
+
+https://pkgs.rstudio.com/flexdashboard/
+
+Plotly for R documentation:
+
+https://plotly.com/r/
+-->
+
+
+```{r install-packages, include=FALSE, eval=FALSE}
+# ------------------------------------------------------------
+# STEP 1 - DEFINE REQUIRED PACKAGE VERSIONS
+# ------------------------------------------------------------
+
+# Run Steps 1 and 2 interactively in RStudio before knitting
+# your dashboard.
+
+# Different versions of R packages are not always compatible.
+# Below are the compatible versions of ggplot2 and plotly
+# that we recommend using for this assignment.
+
+required_versions <- c(
+  "ggplot2" = "3.5.1",
+  "plotly" = "4.10.4"
+)
+
+# Install remotes if it is not already installed.
+# The remotes package allows us to install specific versions
+# of R packages.
+
+if (!requireNamespace("remotes", quietly = TRUE)) {
+  install.packages("remotes")
+}
+```
+
+
+```{r package-versions, include=FALSE, eval=FALSE}
+# ------------------------------------------------------------
+# STEP 2 - VERIFY AND INSTALL REQUIRED PACKAGE VERSIONS
+# ------------------------------------------------------------
+
+# Check the currently installed package versions.
+# Return NA if a package is not installed.
+
+installed_versions <- sapply(
+  names(required_versions),
+  function(pkg) {
+    tryCatch(
+      as.character(packageVersion(pkg)),
+      error = function(e) NA_character_
+    )
+  }
+)
+
+# Identify packages with correct and incorrect versions.
+
+correct_packages <- names(required_versions)[
+  !is.na(installed_versions) &
+    installed_versions == required_versions
+]
+
+incorrect_packages <- names(required_versions)[
+  is.na(installed_versions) |
+    installed_versions != required_versions
+]
+
+# Display packages installed at the correct versions
+# if another package requires installation.
+
+if (length(correct_packages) > 0 &&
+    length(incorrect_packages) > 0) {
+
+  message(
+    "The following packages are installed at the correct versions:\n",
+    paste0(
+      correct_packages, ": ",
+      installed_versions[correct_packages],
+      collapse = "\n"
+    ),
+    "\n"
+  )
+
+}
+
+# Display packages installed at incorrect versions.
+
+if (length(incorrect_packages) > 0) {
+
+  message(
+    "The following packages are NOT installed at the correct versions:\n",
+    paste0(
+      incorrect_packages,
+      " | Installed: ",
+      ifelse(
+        is.na(installed_versions[incorrect_packages]),
+        "Not installed",
+        installed_versions[incorrect_packages]
+      ),
+      " | Required: ",
+      required_versions[incorrect_packages],
+      collapse = "\n"
+    ),
+    "\n\nInstalling the correct versions of: ",
+    paste(incorrect_packages, collapse = ", "),
+    "\n"
+  )
+
+  # Install only the packages with incorrect or missing versions.
+
+  for (pkg in incorrect_packages) {
+
+    remotes::install_version(
+      pkg,
+      version = required_versions[[pkg]],
+      upgrade = "never"
+    )
+
+  }
+
+  # Verify the installed package versions after installation.
+
+  installed_versions <- sapply(
+    names(required_versions),
+    function(pkg) {
+      tryCatch(
+        as.character(packageVersion(pkg)),
+        error = function(e) NA_character_
+      )
+    }
+  )
+
+  # Identify any packages that still have incorrect versions.
+
+  incorrect_packages <- names(required_versions)[
+    is.na(installed_versions) |
+      installed_versions != required_versions
+  ]
+
+  # Stop if any packages are still installed at incorrect versions.
+
+  if (length(incorrect_packages) > 0) {
+
+    stop(
+      "\nThe following packages are still NOT installed at the correct versions:\n",
+      paste0(
+        incorrect_packages,
+        " | Installed: ",
+        ifelse(
+          is.na(installed_versions[incorrect_packages]),
+          "Not installed",
+          installed_versions[incorrect_packages]
+        ),
+        " | Required: ",
+        required_versions[incorrect_packages],
+        collapse = "\n"
+      ),
+      "\n\nPlease review the installation messages and rerun Step 2.",
+      call. = FALSE
+    )
+
+  }
+
+  message("\nPackage installation and verification complete.")
+
+}
+
+# If both packages are installed at the correct versions,
+# proceed to Step 3.
+
+message(
+  "\nggplot2 (", installed_versions[["ggplot2"]],
+  ") and plotly (", installed_versions[["plotly"]],
+  ") are installed at the correct versions.",
+  "\nNo additional package installations are necessary.",
+  "\nPlease proceed to Step 3."
+)
+
+# The upgrade = "never" argument prevents unnecessary upgrades
+# to package dependencies.
+
+# Steps 1 and 2 have eval=FALSE so that packages are not
+# automatically installed every time you knit your dashboard.
+```
+
+
+```{r setup, include=FALSE}
+# ------------------------------------------------------------
+# STEP 3 - LOAD REQUIRED LIBRARIES
+# ------------------------------------------------------------
+
+library(here)
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(flexdashboard)
+
+# Load any additional libraries required for your assignment here.
+
+
+```
+
+
+```{r namespace-versions, include=FALSE}
+# ------------------------------------------------------------
+# STEP 4 - VERIFY LOADED PACKAGE VERSIONS
+# ------------------------------------------------------------
+
+# The version of a package installed in your R environment
+# is not necessarily the same version currently loaded
+# into your R session.
+
+# Define the required package versions again because
+# Steps 1 and 2 are not evaluated when knitting.
+
+required_versions <- c(
+  "ggplot2" = "3.5.1",
+  "plotly" = "4.10.4"
+)
+
+# Check the package versions actually loaded into your R session.
+
+loaded_versions <- sapply(
+  names(required_versions),
+  function(pkg) {
+    as.character(getNamespaceVersion(pkg))
+  }
+)
+
+# Identify packages with correct and incorrect namespace versions.
+
+correct_namespaces <- names(required_versions)[
+  loaded_versions == required_versions
+]
+
+incorrect_namespaces <- names(required_versions)[
+  loaded_versions != required_versions
+]
+
+# Display packages loaded at the correct versions
+# if another package has an incorrect namespace version.
+
+if (length(correct_namespaces) > 0 &&
+    length(incorrect_namespaces) > 0) {
+
+  message(
+    "The following packages are loaded at the correct namespace versions:\n",
+    paste0(
+      correct_namespaces, ": ",
+      loaded_versions[correct_namespaces],
+      collapse = "\n"
+    ),
+    "\n"
+  )
+
+}
+
+# Determine whether any packages have incorrect namespace versions.
+
+if (length(incorrect_namespaces) > 0) {
+
+  stop(
+    "\nThe following packages are NOT loaded at the correct namespace versions:\n",
+    paste0(
+      incorrect_namespaces,
+      " | Loaded: ",
+      loaded_versions[incorrect_namespaces],
+      " | Required: ",
+      required_versions[incorrect_namespaces],
+      collapse = "\n"
+    ),
+    "\n\nPlease restart your R session (Session > Restart R).",
+    "\nAfter restarting your R session:",
+    "\n1. Rerun Steps 1 and 2 to verify the installed package versions.",
+    "\n2. Rerun Step 3 to load the required libraries.",
+    "\n3. Rerun Step 4 to verify the loaded namespace versions.",
+    "\n4. Once both namespace versions are correct, proceed to Step 5.",
+    call. = FALSE
+  )
+
+} else {
+
+  message(
+    "Both ggplot2 (", loaded_versions[["ggplot2"]],
+    ") and plotly (", loaded_versions[["plotly"]],
+    ") are loaded at the correct namespace versions.",
+    "\nNo R session restart is necessary.",
+    "\nPlease proceed to Step 5."
+  )
+
+}
+```
+
+
+```{r global-options, include=FALSE}
+# ------------------------------------------------------------
+# STEP 5 - SET GLOBAL CODE CHUNK OPTIONS
+# ------------------------------------------------------------
+
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE
+)
+
+# echo = FALSE prevents the R code from appearing in the dashboard.
+# warning = FALSE prevents warnings from appearing in the dashboard.
+# message = FALSE prevents package messages from appearing.
+
+# When troubleshooting your code, you may want to temporarily
+# set warning = TRUE and message = TRUE.
+```
+
+
+```{r import-data, include=FALSE}
+# ------------------------------------------------------------
+# STEP 6 - IMPORT AND PREPARE YOUR DATA
+# ------------------------------------------------------------
+
+# Week parameter
+week <- params$week
+
+# If you would like to use the California air quality dataset
+# from Exercise 4, you can uncomment the following line:
+
+# df <- read_rds(here(week, "data", "top5_cities.rds"))
+
+# Alternatively, you can load a built-in R dataset:
+
+# df <- mtcars
+
+# Or load a dataset from an R package:
+
+# df <- palmerpenguins::penguins
+# df <- gapminder::gapminder
+
+# Remember to install and load any additional packages
+# required for your selected dataset.
+
+
+# Import your dataset here:
+
+
+
+
+# Explore the structure and contents of your dataset.
+
+# head(df)
+# glimpse(df)
+# names(df)
+# summary(df)
+
+
+# Complete any necessary data cleaning, filtering,
+# transformation, or aggregation here:
+
+
+```
+
+
+Column 1 {data-width=550}
+-----------------------------------------------------------------------
+
+### Background
+
+Insert your background and research question here.
+
+**Data Source:** Insert the name and source of your dataset here.
+
+
+### Visualization 1 - Insert Descriptive Title
+
+Insert descriptive text and interpretation for your first visualization here.
+
+```{r visualization-1, fig.width=7, fig.height=7}
+# Insert your first visualization code here.
+
+
+
+```
+
+
+Column 2 {data-width=450}
+-----------------------------------------------------------------------
+
+### Visualization 2 - Insert Descriptive Title
+
+Insert descriptive text and interpretation for your second visualization here.
+
+```{r visualization-2, fig.width=7, fig.height=4, out.width="100%"}
+# Insert your second visualization code here.
+
+
+
+```
+
+
+### Results
+
+Insert your results and overall take-home message here.
+
+
+
+
+
+
+
+
